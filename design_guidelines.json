@@ -1,0 +1,265 @@
+{
+  "project_overview": {
+    "app_name": "MQT Portfolio & Online CV",
+    "app_type": "Personal Portfolio & Online CV (Single-Page Static Web Application)",
+    "owner": "Moh. Qalbi Tryansyah (MQT)",
+    "role": "Mahasiswa Informatika (Informatics Student)",
+    "design_persona": "E1 Creative Designer — Anti-AI Minimal Modern + Editorial Elegan + Bold Kreatif + Dark Premium",
+    "core_mission": "Transform the static personal portfolio into a masterclass dark-premium editorial single-page portfolio and online CV. Seamlessly integrate the existing asset foto-saya.jpeg with high-character typography, asymmetrical bento layout, tactical data chips, and interactive CV view without inventing unsupported personal claims.",
+    "tech_stack": {
+      "markup": "Semantic HTML5 (index.html)",
+      "styling": "Modern CSS3 with custom properties, CSS Grid Bento, Flexbox, glassmorphism, responsive media queries (style.css)",
+      "logic": "Vanilla JavaScript ES6+ (script.js) — single page smooth scroll, section spy navigation, mobile menu toggle, copy-to-clipboard toast, CV modal/drawer toggle",
+      "icons": "FontAwesome 6.5.2 (already loaded) + inline SVG icons",
+      "assets": "foto-saya.jpeg (preserved as primary personal portrait)"
+    }
+  },
+  "design_archetype": {
+    "name": "Dark Luxury Editorial & Tactical Minimalist",
+    "emotional_goal": "Authority, craft, and forward-looking energy. It feels like an architectural monograph meets a Swiss developer terminal.",
+    "visual_pillars": [
+      "Near-Black Atmosphere: Deep obsidian #0a0b0e and slate charcoal #12141a rather than washed-out pure grey or harsh blue gradients.",
+      "Editorial Typography: Pairing high-elegance serif/display titles with sharp technical monospace metadata and crisp geometric sans body.",
+      "Tactical Bento Architecture: 1px micro-border grid lines with layered surfaces, data chips, and asymmetric visual weight.",
+      "Preserved Authenticity: Keep all genuine facts of Moh. Qalbi Tryansyah (MAN 1 POSO, Informatika, Telkom University Parking Project, Toko Anugrah, IoT & Database) intact."
+    ]
+  },
+  "color_system": {
+    "theme": "Dark Premium (Solid & Glass layered, never fully transparent)",
+    "palette": {
+      "bg_canvas": "#090a0d",
+      "bg_subtle": "#0e1015",
+      "surface_card": "#13161d",
+      "surface_card_hover": "#181c25",
+      "surface_glass": "rgba(18, 21, 28, 0.88)",
+      "border_subtle": "rgba(255, 255, 255, 0.08)",
+      "border_medium": "rgba(255, 255, 255, 0.14)",
+      "border_highlight": "rgba(169, 189, 255, 0.35)",
+      "text_primary": "#f4f5f8",
+      "text_secondary": "#a2a7b4",
+      "text_muted": "#6b7280",
+      "accent_electric": "#7394e8",
+      "accent_glow": "#a9bdff",
+      "accent_emerald": "#34d399",
+      "accent_amber": "#fbbf24",
+      "badge_bg": "rgba(115, 148, 232, 0.12)",
+      "badge_text": "#c5d4ff"
+    },
+    "contrast_rules": {
+      "normal_text": "Minimum 4.5:1 contrast against surface_card and bg_canvas",
+      "headings": "Minimum 7:1 high contrast white/off-white against dark canvas",
+      "hover_states": "Always specify explicit text color alongside background changes (e.g. hover:bg-[#1a1f2c] hover:text-[#ffffff])",
+      "transparent_surfaces_forbidden": "Headers, floating bars, dropdowns, and overlays MUST use solid or glass background with minimum 85% opacity (rgba(18,21,28,0.88)) and backdrop-filter: blur(16px). Never use transparent background."
+    }
+  },
+  "typography": {
+    "google_fonts_url": "https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Instrument+Serif:ital@0;1&family=JetBrains+Mono:wght@400;500;600&display=swap",
+    "font_families": {
+      "heading_display": "'Instrument Serif', Georgia, serif",
+      "heading_sans": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+      "body": "'Plus Jakarta Sans', -apple-system, BlinkMacSystemFont, sans-serif",
+      "mono": "'JetBrains Mono', monospace"
+    },
+    "scale_and_hierarchy": {
+      "hero_h1": "font-size: clamp(2.5rem, 5.5vw, 3.85rem); line-height: 1.1; letter-spacing: -0.03em; font-family: var(--font-sans); font-weight: 800;",
+      "section_h2": "font-size: clamp(1.85rem, 3.5vw, 2.45rem); line-height: 1.2; letter-spacing: -0.02em; font-family: var(--font-sans); font-weight: 700;",
+      "subsection_h3": "font-size: clamp(1.2rem, 2vw, 1.45rem); line-height: 1.3; font-weight: 600;",
+      "card_h4": "font-size: 1.05rem; line-height: 1.4; font-weight: 600;",
+      "body_text": "font-size: 0.95rem; line-height: 1.7; color: var(--text-secondary);",
+      "body_small": "font-size: 0.825rem; line-height: 1.6; color: var(--text-muted);",
+      "eyebrow_badge": "font-family: var(--font-mono); font-size: 0.725rem; font-weight: 600; letter-spacing: 0.18em; text-transform: uppercase;"
+    }
+  },
+  "layout_and_spacing": {
+    "container_max_width": "1120px",
+    "container_padding": "clamp(1.25rem, 4vw, 2.5rem)",
+    "section_vertical_padding": "clamp(4.5rem, 8vw, 7.5rem)",
+    "grid_gap": "clamp(1rem, 2vw, 1.5rem)",
+    "bento_strategy": "Tetris Grid (Mode A) - Asymmetric cards mixing hero spans (col-span-2), tall summary cards, and compact tech tags.",
+    "sticky_header_height": "72px"
+  },
+  "sections_and_components": {
+    "navigation": {
+      "component_name": "Header & Nav",
+      "element_selector": ".site-header",
+      "data_testid": "main-navigation",
+      "design_specs": "Fixed top bar with crystal glassmorphism background (#0e1015ed, backdrop-filter: blur(14px)), 1px bottom border (rgba(255,255,255,0.08)). Visible on desktop with links to #Profil, #Tentang, #Skill, #Proyek, #Pengalaman, #Lainnya, #Kontak. Primary action button: 'Unduh CV / Kontak' with hover highlight.",
+      "mobile_behavior": "Hamburger menu button with aria-expanded toggle, sliding drawer with safe background (not transparent)."
+    },
+    "hero_and_profile": {
+      "component_name": "Hero / Profile Introduction",
+      "element_selector": "#Profil",
+      "data_testid": "section-profile",
+      "content_architecture": [
+        "Status badge: '🟢 TERBUKA UNTUK MAGANG & KOLABORASI' in monospace pill chip.",
+        "Editorial title lockup: 'MOH. QALBI TRYANSYAH' in bold modern typography, followed by italic accent 'Informatika & IoT Explorer'.",
+        "Profile Media Card: Feature foto-saya.jpeg in an editorial frame (rounded-2xl, 1px border with subtle glow, aspect-ratio 1:1 or 4:5 with status pin 'MAN 1 POSO ➔ Informatika').",
+        "Proof Metric Strip: 3 high-density chips (e.g., 'Informatika & IT Enthusiast', '2+ Proyek Web & IoT', 'Aktif Berorganisasi').",
+        "Action Group: 'Lihat Proyek ↗' (primary CTA), 'Buka CV Online 📄' (modal/drawer trigger), 'Salin Email 📋' with instant feedback."
+      ]
+    },
+    "about_section": {
+      "component_name": "Tentang Saya (Bio & Philosophy)",
+      "element_selector": "#Tentang",
+      "data_testid": "section-about",
+      "content_architecture": [
+        "Eyebrow: '01 / PROFIL SINGKAT'",
+        "Editorial Heading: 'Menjembatani Logika Komputasi & Solusi Nyata.'",
+        "Narrative copy: Preserved from existing portfolio detailing background from MAN 1 POSO to current Informatics studies, passion for IoT, databases, and organizational leadership.",
+        "Key Value Highlights: 3 distinct cards — [Logika & Algoritma], [IoT & Hardware Connectivity], [Kolaborasi & Kepemimpinan]."
+      ]
+    },
+    "skills_section": {
+      "component_name": "Keahlian (Skills Bento)",
+      "element_selector": "#Skill",
+      "data_testid": "section-skills",
+      "content_architecture": [
+        "Eyebrow: '02 / KEAHLIAN & TEKNOLOGI'",
+        "Bento Grid Layout with 3 categories:",
+        "Category A (Teknikal & Pemrograman): Basis Data Relasional (SQL), Konsep IoT & Sensor, Dasar Web Development (HTML5, CSS3, JavaScript), Struktur Data.",
+        "Category B (Keahlian Interpersonal & Manajemen): Komunikasi Efektif, Manajemen Waktu, Kepemimpinan Tim, Pemecahan Masalah.",
+        "Category C (Workflow & Alat): Git / GitHub, Vercel Deployment, VS Code, Dokumentasi Proyek.",
+        "Visual style: Pill tags with subtle icon indicators and level indicator dots."
+      ]
+    },
+    "projects_section": {
+      "component_name": "Sorotan Proyek (Projects Bento)",
+      "element_selector": "#Proyek",
+      "data_testid": "section-projects",
+      "content_architecture": [
+        "Eyebrow: '03 / KARYA & EKSPERIMEN'",
+        "Project Card 1 (Hero Col-span-2): 'Sistem Cek Parkir Telkom University' — Real-time parking slot availability web app for campus hotspots. Tags: [Web App, Real-Time, Kampus, UI/UX]. Includes interactive visual simulator card.",
+        "Project Card 2: 'Web Toko Anugrah' — Catalog e-commerce landing site. Link: https://wabanugrah.vercel.app/ (external link with arrow icon). Tags: [E-Commerce, Katalog, Vercel].",
+        "Project Card 3: 'Sistem IoT & Eksplorasi Sensor' — Smart parking sensor prototypes, relational database schemas, and structured data queries. Tags: [IoT, Hardware, Database]."
+      ]
+    },
+    "experience_section": {
+      "component_name": "Pengalaman & Organisasi (Experience)",
+      "element_selector": "#Pengalaman",
+      "data_testid": "section-experience",
+      "content_architecture": [
+        "Eyebrow: '04 / REKAM JEJAK & ORGANISASI'",
+        "Timeline structure with year milestones and role details:",
+        "Timeline Item 1: 'Organisasi & Kepemimpinan Kampus/Sekolah' — Mengkoordinasi kepanitiaan, memimpin tim kerja, memfasilitasi komunikasi antar-anggota, dan mengelola alur kegiatan terencana.",
+        "Timeline Item 2: 'Pengembangan Mandiri & Riset IoT' — Eksplorasi sensor, pengujian integrasi hardware-software, serta perancangan aplikasi pemantauan parkir."
+      ]
+    },
+    "extra_cv_education_section": {
+      "component_name": "Lainnya (Pendidikan & CV Online Modal)",
+      "element_selector": "#Lainnya",
+      "data_testid": "section-extra-cv",
+      "content_architecture": [
+        "Eyebrow: '05 / PENDIDIKAN & CV RESMI'",
+        "Education Cards: 'MAN 1 POSO (Maret 2022 — Februari 2025)' & 'Mahasiswa Informatika'",
+        "Interactive CV Drawer / Preview Card: Provides a structured one-page view of Moh. Qalbi Tryansyah's credentials with 'Cetak / Simpan PDF (window.print())' action and 'Salin Ringkasan CV' button."
+      ]
+    },
+    "contact_section": {
+      "component_name": "Hubungi Saya (Contact)",
+      "element_selector": "#Kontak",
+      "data_testid": "section-contact",
+      "content_architecture": [
+        "Eyebrow: '06 / TERHUBUNG'",
+        "Main Headline: 'Mari Memulai Percakapan Baru.'",
+        "Copyable Email Card: mohqalbi2537@gmail.com with click-to-copy button and tooltip feedback.",
+        "Direct Phone / WA: 082345746393 (+62 823-4574-6393).",
+        "Social Links: Instagram (@mohtriansyah) & LinkedIn (Moh. Qalbi).",
+        "Available Status Card: 'Open for internship, academic tech collaborations, and student developer initiatives.'"
+      ]
+    },
+    "footer": {
+      "component_name": "Site Footer",
+      "element_selector": ".footer",
+      "data_testid": "site-footer",
+      "content_architecture": [
+        "Brand mark: 'MQT.'",
+        "Summary: 'Moh. Qalbi Tryansyah — Portofolio & CV Online Mahasiswa Informatika'",
+        "Back to top anchor link with smooth scroll",
+        "Year: Dynamic current year via script.js"
+      ]
+    }
+  },
+  "motion_and_interactions": {
+    "philosophy": "Subtle, weighted, purposeful. Avoid jittery continuous transforms.",
+    "rules": [
+      "Smooth scroll across all anchor navigation (#Profil, #Tentang, etc.).",
+      "Active link indicator updating as user scrolls (IntersectionObserver in script.js).",
+      "Card hover effects: subtle translateY(-3px), border highlight transition (0.22s ease), background tint shift.",
+      "Copy-to-clipboard: Copy email/phone on click, showing an unobtrusive toast notification 'Email disalin ke clipboard!' for 2.5 seconds.",
+      "CV Drawer/Modal: Toggles open with aria-modal='true', body scroll locked, closes on Escape or overlay click.",
+      "Strict accessibility: Honor @media (prefers-reduced-motion: reduce) by removing scroll animations and transition delays."
+    ]
+  },
+  "testing_attributes": {
+    "mandatory_data_testids": [
+      {"element": "Navigation Bar", "test_id": "main-navigation"},
+      {"element": "Brand Logo", "test_id": "brand-logo"},
+      {"element": "Mobile Menu Toggle Button", "test_id": "menu-toggle-button"},
+      {"element": "Nav Link: Profil", "test_id": "nav-link-profil"},
+      {"element": "Nav Link: Tentang", "test_id": "nav-link-tentang"},
+      {"element": "Nav Link: Skill", "test_id": "nav-link-skill"},
+      {"element": "Nav Link: Proyek", "test_id": "nav-link-proyek"},
+      {"element": "Nav Link: Pengalaman", "test_id": "nav-link-pengalaman"},
+      {"element": "Nav Link: Kontak", "test_id": "nav-link-kontak"},
+      {"element": "Nav Link: CV / Lainnya", "test_id": "nav-link-lainnya"},
+      {"element": "Hero Heading", "test_id": "hero-heading"},
+      {"element": "Profile Avatar Image (foto-saya.jpeg)", "test_id": "profile-avatar-img"},
+      {"element": "Hero Availability Badge", "test_id": "hero-availability-badge"},
+      {"element": "Hero Copy Email Button", "test_id": "hero-copy-email-button"},
+      {"element": "Hero Open CV Button", "test_id": "hero-open-cv-button"},
+      {"element": "Skill Bento Container", "test_id": "skill-bento-container"},
+      {"element": "Project Card: Telkom Parking", "test_id": "project-card-parking"},
+      {"element": "Project Card: Toko Anugrah", "test_id": "project-card-anugrah"},
+      {"element": "Project External Link: Toko Anugrah", "test_id": "project-link-anugrah"},
+      {"element": "Project Card: IoT Exploration", "test_id": "project-card-iot"},
+      {"element": "Timeline Experience", "test_id": "experience-timeline"},
+      {"element": "Education Card MAN 1 POSO", "test_id": "education-card-man1poso"},
+      {"element": "CV Modal / Section", "test_id": "cv-modal-container"},
+      {"element": "CV Print Button", "test_id": "cv-print-button"},
+      {"element": "Contact Email Link", "test_id": "contact-email-link"},
+      {"element": "Contact Phone Link", "test_id": "contact-phone-link"},
+      {"element": "Contact Instagram Link", "test_id": "contact-instagram-link"},
+      {"element": "Contact LinkedIn Link", "test_id": "contact-linkedin-link"},
+      {"element": "Copy Email Action Button", "test_id": "copy-email-action"},
+      {"element": "Toast Notification", "test_id": "toast-notification"}
+    ]
+  },
+  "implementation_guidance_for_js_static_site": {
+    "file_structure": {
+      "/app/index.html": "Complete redesigned single-page HTML containing all 6 required sections (Profil, Skill, Proyek, Pengalaman, Kontak, Lainnya) without multi-page tab hiding so that the whole page flows naturally with sticky header and scrollspy.",
+      "/app/style.css": "Dark premium editorial design system: CSS custom properties, grid bento, glassmorphism, responsive styles for mobile, tablet, and desktop.",
+      "/app/script.js": "Smooth scroll controller, scrollspy for navigation active states, copy-to-clipboard feedback with custom toast, CV modal open/close with keyboard escape trap, dynamic year update.",
+      "/app/foto-saya.jpeg": "Preserved original asset used in the Profile card with optimal object-fit and circular or rounded editorial frame."
+    },
+    "critical_fixes_over_legacy_code": [
+      "Remove legacy section.hidden = section !== activeSection in script.js which previously forced only one section to be visible at a time. The new site is a cohesive single-page portfolio & CV with smooth scroll navigation and scrollspy.",
+      "Enrich section #Lainnya with education credentials (MAN 1 POSO) and interactive CV quick view modal.",
+      "Fix font imports to use Plus Jakarta Sans, Instrument Serif, and JetBrains Mono.",
+      "Ensure all interactive elements have data-testid attributes for testing.",
+      "Ensure all color contrast ratios comply with WCAG AA (all text on dark backgrounds has >4.5:1 contrast)."
+    ]
+  },
+  "instructions_to_main_agent": [
+    "DO NOT delete or rename /app/foto-saya.jpeg. It is the real personal photo of Moh. Qalbi Tryansyah.",
+    "Do NOT invent false personal facts (keep MAN 1 POSO, Informatika student, Telkom University parking system project, Web Toko Anugrah, and IoT explorations).",
+    "DO NOT use generic bright white backgrounds or standard SaaS blue. Adhere strictly to the Dark Premium color system (#090a0d base, #13161d card surface, #7394e8 electric accent).",
+    "DO NOT make navigation or overlays completely transparent; always provide minimum 85% background opacity with backdrop-blur.",
+    "Ensure the mobile navigation drawer has a solid dark background (#0e1015) and closes when a link is clicked.",
+    "Ensure window.print() or CV modal works smoothly without breaking page layout."
+  ],
+  "UNIVERSAL GUIDELINES FOR MAIN AGENT": [
+    "You tend to converge toward generic, 'on distribution' outputs. In frontend design, this creates what users call the 'AI slop' aesthetic. Avoid this: make creative, distinctive frontends that surprise and delight.",
+    "Dark colors look good when used independently without gradients. DO NOT use dark colors as gradients.",
+    "Don't make generic centered layouts, simplistic gradients, and uniform styling.",
+    "Create depth through layered design elements with z-index hierarchy.",
+    "Use glass-morphism effects with backdrop filters (12-24px blur).",
+    "You MUST NOT apply universal transition. Eg: transition: all. This results in breaking transforms. Always add transitions for specific interactive elements like button, input excluding transforms.",
+    "You MUST NOT center align the app container, ie do not add .App { text-align: center; } in the css file. This disrupts the human natural reading flow of text.",
+    "Always use modern button styles like pill-shaped, or sharp button with interaction animations & color relevant to the app style.",
+    "NEVER: use AI assistant Emoji characters like 🤖🧠💭💡🔮🎯 etc for icons.",
+    "Every interaction needs micro-animations - hover states, transitions, parallax effects, and entrance animations. Static = dead.",
+    "Use 2-3x more spacing than feels comfortable. Cramped designs look cheap.",
+    "Subtle grain textures, noise overlays, custom cursors, selection states, and loading animations: separates good from extraordinary.",
+    "Main agent relies on these specifications. Missing categories = main agent will use placeholder text which is FORBIDDEN."
+  ]
+}

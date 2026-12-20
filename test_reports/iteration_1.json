@@ -1,0 +1,58 @@
+{
+  "passed": 7,
+  "failed": 0,
+  "bugs": [],
+  "action_items": [],
+  "retest_needed": false,
+  "checks": [
+    {
+      "criterion": "Landing portfolio menampilkan profil Moh. Qalbi Tryansyah, badge availability, foto-saya.jpeg, dan CTA utama",
+      "name": "landing-hero-profile",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "HTTP browser check on http://localhost:3000/: hero heading contains Moh. Qalbi, role contains Mahasiswa Informatika, availability badge is present, profile image src is foto-saya.jpeg and loaded, and both CTA buttons are visible."
+    },
+    {
+      "criterion": "Navigasi single-page berpindah ke Profil, Tentang, Skill, Proyek, Pengalaman, Lainnya, dan Kontak",
+      "name": "single-page-navigation",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Mobile browser flow opened the menu, navigated to #Skill, verified menu closed, reopened it, navigated to #Kontak, and verified the contact section and closed state."
+    },
+    {
+      "criterion": "Section skill dan proyek tersedia dengan konten yang diminta",
+      "name": "skills-and-projects-content",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Technical, interpersonal, and workflow panels were visible; project cards contained Telkom University parking, Web Toko Anugrah with https://wabanugrah.vercel.app/, and IoT Eksplorasi Sensor."
+    },
+    {
+      "criterion": "CV online bisa dibuka dan ditutup",
+      "name": "cv-modal-lifecycle",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "CV modal opened from hero and extra-section CTAs, displayed profile/education/competency/contact content and print button, then closed via Escape and close button."
+    },
+    {
+      "criterion": "Aksi salin email memberikan feedback",
+      "name": "copy-email-feedback",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Both email copy controls displayed a visible toast feedback message. Browser clipboard permission was unavailable in the runner, so the implemented fallback message 'Salin manual diperlukan.' was observed; no console errors were reported."
+    },
+    {
+      "criterion": "Kontak dan footer menampilkan tautan yang benar",
+      "name": "contact-footer-links",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Verified mailto:mohqalbi2537@gmail.com, tel:+6282345746393, Instagram and LinkedIn hrefs, footer identity, back-to-top href #Profil, and back-to-top navigation."
+    },
+    {
+      "criterion": "Public preview ingress serves the landing page",
+      "name": "public-preview-landing",
+      "lane": "browser",
+      "status": "passed",
+      "evidence": "Public preview https://desainkan-demo--9nvcy80c.preview.emergentagent.com rendered the hero heading and profile image."
+    }
+  ]
+}
