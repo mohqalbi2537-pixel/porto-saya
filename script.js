@@ -117,63 +117,6 @@ document.querySelectorAll("[data-copy]").forEach((button) => {
     button.addEventListener("click", () => copyText(button.getAttribute("data-copy") || ""));
 });
 
-const API_BASE =
-    window.PORTFOLIO_API_BASE ||
-    (window.location.hostname === "127.0.0.1" || window.location.hostname === "localhost"
-        ? "http://127.0.0.1:8000"
-        : "");
-
-const contactForm = document.querySelector("#contact-form");
-const contactStatus = document.querySelector('[data-testid="contact-form-status"]');
-const contactSubmit = document.querySelector('[data-testid="contact-submit-button"]');
-
-contactForm?.addEventListener("submit", async (event) => {
-    event.preventDefault();
-    if (!(contactForm instanceof HTMLFormElement)) return;
-
-    const formData = new FormData(contactForm);
-    const payload = {
-        name: String(formData.get("name") || "").trim(),
-        email: String(formData.get("email") || "").trim(),
-        message: String(formData.get("message") || "").trim(),
-    };
-
-    if (!payload.name || !payload.email || !payload.message) {
-        if (contactStatus) {
-            contactStatus.hidden = false;
-            contactStatus.classList.add("is-error");
-            contactStatus.textContent = "Lengkapi nama, email, dan pesan terlebih dahulu.";
-        }
-        return;
-    }
-
-    if (contactStatus) {
-        contactStatus.hidden = false;
-        contactStatus.classList.remove("is-error");
-        contactStatus.textContent = "Mengirim pesan...";
-    }
-    if (contactSubmit instanceof HTMLButtonElement) contactSubmit.disabled = true;
-
-    try {
-        const response = await fetch(`${API_BASE}/api/contact`, {
-            method: "POST",
-            headers: { "Content-Type": "application/json" },
-            body: JSON.stringify(payload),
-        });
-        const result = await response.json().catch(() => ({}));
-        if (!response.ok) throw new Error(result.detail || result.message || "Pesan belum dapat dikirim.");
-        if (contactStatus) contactStatus.textContent = result.message || "Pesan berhasil dikirim.";
-        contactForm.reset();
-    } catch (error) {
-        if (contactStatus) {
-            contactStatus.classList.add("is-error");
-            contactStatus.textContent = error instanceof Error ? error.message : "Pesan belum dapat dikirim.";
-        }
-    } finally {
-        if (contactSubmit instanceof HTMLButtonElement) contactSubmit.disabled = false;
-    }
-});
-
 function openCv() {
     if (!modal) return;
     modal.hidden = false;
