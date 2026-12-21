@@ -138,6 +138,10 @@ h1 em, h2 em, .hero h1 em { color: var(--glow); font-family: var(--serif); font-
 .parking-visual { height: auto; margin: 0; background: #f4f6fa; }
 .parking-visual img { width: 100%; height: auto; display: block; }
 .parking-visual figcaption { padding: 9px 12px; background: var(--card); color: var(--soft-ink); font: 500 .64rem/1.5 var(--mono); }
+.finance-visual { height: 250px; margin: 24px 0 20px; overflow: hidden; border: 1px solid rgba(115,148,232,.2); background: #f4f7f8; }
+.finance-visual img { width: 100%; height: 210px; display: block; object-fit: cover; object-position: top center; }
+.finance-visual figcaption { height: 40px; display: flex; justify-content: space-between; align-items: center; padding: 0 12px; background: var(--card); color: var(--muted); font: 500 .58rem var(--mono); letter-spacing: .08em; }
+.finance-visual figcaption b { color: var(--blue); font-weight: 500; }
 .project-card h3 { margin: 0 0 12px; font-size: clamp(1.3rem, 2.2vw, 1.6rem); line-height: 1.2; letter-spacing: -.05em; }.project-card > p, .project-featured-copy > p { margin: 0 0 19px; color: var(--soft-ink); font-size: .9rem; line-height: 1.65; }
 .project-letter { margin: 38px 0 24px; color: var(--glow); font: 400 4.6rem var(--serif); }.project-letter span { margin-left: 5px; color: var(--muted); font: 500 1rem var(--mono); }
 .iot-visual { position: relative; height: 86px; margin: 42px 0 20px; border-bottom: 1px solid var(--line); color: var(--green); font: 5.5rem var(--serif); line-height: .7; }.iot-visual i { position: absolute; width: 8px; height: 8px; border: 1px solid var(--green); border-radius: 50%; }.iot-visual i:first-of-type { top: 11px; right: 18%; }.iot-visual i:nth-of-type(2) { bottom: 14px; left: 23%; }.iot-visual i:last-of-type { top: 29px; right: 42%; }
