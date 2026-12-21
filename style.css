@@ -170,3 +170,37 @@ h1 em, h2 em, .hero h1 em { color: var(--glow); font-family: var(--serif); font-
     body { min-height: 0; display: block; }.site-header, .hero, main, .footer, .modal-backdrop, .modal-actions, .modal-close { display: none !important; }.modal-shell { position: static; display: block; padding: 0; }.cv-modal { width: 100%; max-height: none; padding-top: 44px; border: 0; box-shadow: none; }.cv-body { padding: 0 30px 25px; }
 }
 @media (prefers-reduced-motion: reduce) { *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; transition-duration: .01ms !important; } }
+/* ===== Tema baru: biru malam + kuning ===== */
+:root{--canvas:#0f1235;--subtle:#151945;--card:#1b2054;--card-hover:#242a6a;--line:rgba(255,255,255,.14);--line-strong:rgba(255,255,255,.3);--soft-ink:#c5c9ee;--muted:#969cca;--blue:#ffd43d;--glow:#ffd43d;--sans:"Bricolage Grotesque","Plus Jakarta Sans",sans-serif;--serif:var(--sans)}
+.site-header{background:rgba(15,18,53,.92)}
+h1 em,h2 em,.hero h1 em{font-style:normal;font-weight:800}
+.hero h1{letter-spacing:-.045em;line-height:1}
+.button,.nav-links .nav-contact{border-radius:999px}
+.button-primary{color:#0f1235;box-shadow:0 4px 0 #a98600}
+.photo-frame{border:3px solid var(--glow);border-radius:200px 200px 24px 24px;box-shadow:12px 12px 0 #4b32d6}
+.photo-frame::before{display:none}
+.value-card,.skill-panel,.project-card,.education-card,.contact-card,.cv-open-card,.cv-modal{border-radius:24px}
+.project-card{overflow:hidden;transition:transform .2s,border-color .2s}
+.project-card:hover{transform:translateY(-4px);border-color:var(--glow)}
+.anugrah-visual{margin:20px 0;border-radius:14px;overflow:hidden;border:1px solid var(--line-strong)}
+.anugrah-visual img{display:block;width:100%;height:auto}
+@media(prefers-reduced-motion:reduce){.project-card{transition:none}}
+.project-card .finance-visual{height:auto;min-height:0;max-height:none;margin:20px 0;padding:0;border-radius:14px;overflow:hidden}
+.project-card .finance-visual img{position:static;display:block;width:100%;height:auto;max-height:none;transform:none}
+.project-card .finance-visual figcaption{position:static}
+.footer{background:var(--canvas)}
+
+/* ===== Palet mewah: hitam hangat + emas sampanye ===== */
+:root{--canvas:#0e0d0b;--subtle:#13120f;--card:#181612;--card-hover:#201d17;--line:rgba(205,176,115,.2);--line-strong:rgba(205,176,115,.45);--ink:#f3eee2;--soft-ink:#c4bcab;--muted:#958d7d;--blue:#cdb073;--glow:#dcc28a;--sans:"Plus Jakarta Sans",sans-serif;--serif:"Cormorant Garamond",Georgia,serif}
+.site-header{background:rgba(14,13,11,.92)}
+h1,h2,h3,.hero h1{font-family:var(--serif)}
+h1,h2,.hero h1{font-weight:500;letter-spacing:-.01em}
+h3{font-weight:600}
+.project-card h3,.value-card h3{font-size:1.65rem;letter-spacing:0}
+h1 em,h2 em,.hero h1 em{font-style:italic;font-weight:500;letter-spacing:0}
+.button,.nav-links .nav-contact{border-radius:2px}
+.button-primary{color:#0e0d0b;box-shadow:none}
+.value-card,.skill-panel,.project-card,.education-card,.contact-card,.cv-open-card,.cv-modal{border-radius:4px}
+.photo-frame{border:1px solid var(--glow);border-radius:200px 200px 4px 4px;box-shadow:none;outline:1px solid var(--line-strong);outline-offset:10px}
+.project-card:hover{transform:none}
+.anugrah-visual,.project-card .finance-visual{border-radius:2px}
